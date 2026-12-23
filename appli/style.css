@@ -1,0 +1,110 @@
+/* Styles de Polaris. */
+
+/* Verre liquide sur les cartes et la navigation, fond sobre ailleurs */
+.carte, .liste, .verre, .onglets, dialog.fenetre {
+  background: var(--verre-fond);
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--verre-bord);
+}
+.carte, .verre { box-shadow: inset 0 1px 0 var(--verre-reflet), var(--ombre-1); }
+.carte .carte, .carte .liste, dialog.fenetre .liste { -webkit-backdrop-filter: none; backdrop-filter: none; }
+dialog.fenetre { background: var(--verre-fenetre); }
+
+body.vue-large > .page { max-width: 1400px; }
+.formulaire { display: flex; flex-direction: column; gap: var(--e-3); }
+.formulaire textarea, textarea { resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-size: var(--t-petit); font-weight: 600; color: var(--doux); margin-bottom: 6px; }
+.choix-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px var(--e-3); max-height: 220px; overflow-y: auto; }
+dialog.fenetre .corps-fenetre { display: flex; flex-direction: column; gap: var(--e-3); }
+dialog.fenetre h3 { margin-bottom: 0; }
+@media (min-width: 600px) { dialog.fenetre.large { width: min(760px, calc(100% - 48px)); } }
+.point-domaine { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 99px; background: hsl(var(--t) 80% 55%); box-shadow: 0 0 8px hsl(var(--t) 85% 55%); }
+.note-texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { background: var(--carte-2); padding: var(--e-3); border-radius: 12px; overflow-x: auto; font-size: 13px; }
+a.tag { text-decoration: none; }
+button.tag { cursor: pointer; font: inherit; font-size: var(--t-petit); }
+
+/* ---------- Arbre ---------- */
+body.vue-arbre > .page { max-width: none; }
+.puces-domaines { display: flex; gap: var(--e-2); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.puces-domaines .tag { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+.puces-domaines .tag small { color: var(--doux); }
+.puces-domaines .tag[aria-pressed="true"] small { color: inherit; }
+.puces-domaines .plus-tard { border: 1px dashed var(--doux); opacity: .65; }
+.atelier { display: flex; flex-direction: column; gap: var(--e-4); }
+.scene { min-width: 0; }
+.ciel-zone { position: relative; height: 62vh; height: 62dvh; min-height: 340px; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--verre-bord); background: var(--ciel); }
+.ciel-zone canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.ciel-zone canvas:active { cursor: grabbing; }
+.outils-ciel { position: absolute; right: var(--e-3); bottom: var(--e-3); display: flex; gap: var(--e-2); }
+.legende-ciel { position: absolute; left: var(--e-4); bottom: var(--e-2); margin: 0; font-size: var(--t-petit); color: var(--doux); pointer-events: none; }
+.panneau { display: flex; flex-direction: column; gap: var(--e-3); min-width: 0; }
+.panneau h2 { margin: 0; }
+.panneau .retour { align-self: flex-start; }
+.suggestion header { display: flex; align-items: center; gap: var(--e-3); justify-content: flex-start; }
+.suggestion header div { display: flex; flex-direction: column; }
+.suggestion header small { color: var(--doux); }
+.suggestion p { margin: var(--e-2) 0 0; font-size: var(--t-petit); }
+@media (min-width: 900px) {
+  .atelier { flex-direction: row; align-items: stretch; height: calc(100vh - 185px); min-height: 500px; }
+  .scene { flex: 1; overflow-y: auto; }
+  .ciel-zone { height: 100%; }
+  .panneau { width: 360px; flex: none; overflow-y: auto; padding-right: 4px; }
+  .panneau > * { flex-shrink: 0; }
+}
+.fiche { display: flex; flex-direction: column; gap: var(--e-3); }
+.fiche h3 { margin: var(--e-2) 0 0; font-size: var(--t-petit); text-transform: uppercase; letter-spacing: .04em; color: var(--doux); }
+.fiche p { margin: 0; }
+.fiche-tete { display: flex; align-items: center; gap: var(--e-3); }
+.fiche-tete h2 { margin: 0; }
+.fiche-tete small, .verif { color: var(--doux); }
+.boutons-etat { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.fiche .liste a { color: inherit; }
+.ligne-comp, .ligne-note { display: flex; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
+.ligne-comp { align-items: center; gap: var(--e-3); min-height: 36px; }
+.ligne-comp span:nth-child(2) { flex: 1; }
+.ligne-comp small { color: var(--doux); }
+.point-etat { flex: none; width: 14px; height: 14px; border-radius: 99px; border: 2px solid hsl(var(--t) 75% 50%); }
+.point-etat.acquise { background: hsl(var(--t) 80% 52%); box-shadow: 0 0 8px hsl(var(--t) 85% 55%); }
+.point-etat.cours { border-style: double; border-width: 5px; }
+.point-etat.verrou { border-color: var(--bord); }
+dialog.recherche { align-content: start; }
+
+/* ---------- Projets et certifications ---------- */
+.projet, .certif { display: flex; flex-direction: column; gap: var(--e-2); align-items: flex-start; text-align: left; color: inherit; font: inherit; }
+.projet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.projet .progression, .certif .progression { width: 100%; display: block; margin-top: auto; }
+.projet .progression span, .certif .progression span { display: block; height: 100%; }
+.capture { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; }
+.etapes { padding-left: 0; list-style: none; margin: 0; display: flex; flex-direction: column; gap: var(--e-3); }
+.etapes small { display: block; color: var(--doux); }
+.etapes a { display: inline-block; margin-left: 34px; font-size: var(--t-petit); }
+.colonnes { display: grid; gap: var(--e-4); }
+@media (min-width: 900px) { .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.colonne { display: flex; flex-direction: column; gap: var(--e-3); min-height: 160px; padding: var(--e-2); border-radius: var(--rayon); border: 1px dashed transparent; }
+.colonne.survol { border-color: var(--accent); background: var(--accent-doux); }
+.certif { cursor: grab; }
+.colonne .vide { padding: 0 var(--e-2); }
+.nouveautes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.nouveautes p { margin: 0; }
+.nouveautes .rangee-boutons { margin-top: 0; }
+
+/* ---------- Journal ---------- */
+.journal { display: grid; gap: var(--e-4); }
+.j-gauche, .j-droite { display: flex; flex-direction: column; gap: var(--e-3); min-width: 0; }
+.ligne-note { flex-direction: column; }
+.liste li.choisie { background: var(--accent-doux); }
+.j-droite article h2 { margin: var(--e-1) 0 var(--e-3); }
+@media (max-width: 899px) { .journal.ouvert .j-gauche, .journal:not(.ouvert) .j-droite { display: none; } }
+@media (min-width: 900px) { .journal { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+
+/* ---------- Vitrine ---------- */
+body.public { background: var(--fond-vitrine) fixed; }
+body.public > .page { max-width: 1040px; }
+.v-tete { border-radius: var(--rayon); padding: var(--e-6) var(--e-4); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--e-3); }
+.v-tete h1, .v-tete p { margin: 0; }
+.v-tete .rangee-boutons { justify-content: center; }
+.v-ciel { height: 56vh; min-height: 320px; border-radius: var(--rayon); overflow: hidden; }
+.v-ciel canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.public .projet .tags, .public .carte .tags { margin-top: var(--e-1); }

@@ -1,0 +1,36 @@
+/* Identité de Polaris (piste « Orbite ») : bleu nuit et cyan en sombre, ciel très pâle et cyan profond en clair. */
+:root {
+  --accent: #0e7490;
+  --accent-texte: #ffffff;
+  --fond-base: #edf7fb;
+  --verre-fond: linear-gradient(145deg, rgba(255,255,255,.86), rgba(255,255,255,.58));
+  --verre-fenetre: linear-gradient(145deg, rgba(250,254,255,.96), rgba(236,248,252,.94));
+  --verre-bord: rgba(14,116,144,.18);
+  --verre-reflet: rgba(255,255,255,.9);
+  --ciel: radial-gradient(120% 90% at 50% 20%, #ffffff, #e3f3fa 55%, #d3ebf5);
+  --fond-vitrine: radial-gradient(90% 60% at 10% 0%, #c7eef6, transparent), radial-gradient(70% 60% at 100% 30%, #dfe3fb, transparent), radial-gradient(80% 60% at 30% 100%, #d5f3ee, transparent), #edf7fb;
+}
+:root[data-theme="sombre"] {
+  --accent: #22d3ee;
+  --accent-texte: #04222b;
+  --fond-base: #050a16;
+  --verre-fond: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  --verre-fenetre: linear-gradient(145deg, rgba(20,40,62,.96), rgba(8,18,34,.96));
+  --verre-bord: rgba(255,255,255,.16);
+  --verre-reflet: rgba(255,255,255,.2);
+  --ciel: radial-gradient(120% 90% at 50% 20%, #0e3a55, #07152a 55%, #050a16);
+  --fond-vitrine: radial-gradient(90% 60% at 10% 0%, rgba(14,116,144,.55), transparent), radial-gradient(70% 60% at 100% 30%, rgba(55,48,163,.5), transparent), radial-gradient(80% 60% at 30% 100%, rgba(15,118,110,.45), transparent), #06101f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --accent: #22d3ee;
+    --accent-texte: #04222b;
+    --fond-base: #050a16;
+    --verre-fond: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+    --verre-fenetre: linear-gradient(145deg, rgba(20,40,62,.96), rgba(8,18,34,.96));
+    --verre-bord: rgba(255,255,255,.16);
+    --verre-reflet: rgba(255,255,255,.2);
+    --ciel: radial-gradient(120% 90% at 50% 20%, #0e3a55, #07152a 55%, #050a16);
+    --fond-vitrine: radial-gradient(90% 60% at 10% 0%, rgba(14,116,144,.55), transparent), radial-gradient(70% 60% at 100% 30%, rgba(55,48,163,.5), transparent), radial-gradient(80% 60% at 30% 100%, rgba(15,118,110,.45), transparent), #06101f;
+  }
+}
